@@ -1,0 +1,154 @@
+{
+    // ==========================================
+    //            LAYOUT / DISEÑO
+    // ==========================================
+    
+    // Barra PRINCIPAL (Archivos) a la DERECHA
+    "workbench.sideBar.location": "right",
+    
+    // Consola (Terminal) TAMBIÉN a la DERECHA
+    "workbench.panel.defaultLocation": "right", 
+    
+    // Barra SECUNDARIA a la IZQUIERDA (Para llenar el vacío)
+    "workbench.secondarySideBar.location": "left",
+
+    // ==========================================
+    //        INDENT RAINBOW (TUS COLORES)
+    // ==========================================
+    "indentRainbow.colors": [
+        "rgba(0, 105, 192, 0.15)",   // Azul Oscuro (#0069c0)
+        "rgba(33, 150, 243, 0.15)",  // Azul Claro (#2196f3)
+        "rgba(151, 233, 255, 0.15)", // Cian Pálido (#97e9ff)
+        "rgba(127, 0, 178, 0.15)",   // Morado Oscuro (#7f00b2)
+        "rgba(171, 62, 216, 0.15)"   // Morado Claro (#ab3ed8)
+    ],
+    "files.trimTrailingWhitespace": false,
+    "python.languageServer": "Pylance",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.formatting.provider": "none",
+    "python.formatting.blackPath": "black",
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "black-formatter.args": ["--line-length", "88"],
+
+    // ==========================================
+    //           APARIENCIA GENERAL
+    // ==========================================
+    "editor.fontSize": 15,
+    "workbench.colorTheme": "Leetcode-dark",
+    "vscode-pokemon.pokemonSize": "small",
+    "terminal.integrated.lineWrapping": "on",
+
+    // ==========================================
+    //             INDENTACIÓN
+    // ==========================================
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.renderWhitespace": "selection",
+
+    // ==========================================
+    //              OTROS
+    // ==========================================
+    "github.copilot.enable": {
+        "*": true, "plaintext": false, "markdown": false, "scminput": false, "python": true
+    },
+    "debugVisualizer.enabled": true,
+    "debugVisualizer.defaultVisualizer": "tree",
+    "debugVisualizer.showInDebugConsole": true,
+    "debugVisualizer.openOnDebugBreak": false,
+    "json.schemas": [],
+    "python.terminal.useEnvFile": true,
+    "claudeCode.preferredLocation": "panel",
+
+    // ==========================================
+    //   MACROS: AUTOMATIZACIÓN DE FLUJO
+    // ==========================================
+    "multiCommand.commands": [
+        {
+            "command": "multiCommand.runPythonAndSwitchPanel",
+            "sequence": [
+                "workbench.action.closeSidebar", 
+                "python.execInTerminal"          
+            ]
+        },
+        {
+            "command": "multiCommand.killTerminalAndShowSidebar",
+            "sequence": [
+                "workbench.action.terminal.kill", 
+                "workbench.view.explorer"         
+            ]
+        }
+    ],
+    "workbench.secondarySideBar.defaultVisibility": "visible",
+    "code-runner.executorMap": {
+        
+        "javascript": "node",
+        "java": "cd $dir && javac $fileName && java $fileNameWithoutExt",
+        "c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "zig": "zig run",
+        "cpp": "cd $dir && g++ $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "objective-c": "cd $dir && gcc -framework Cocoa $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "php": "php",
+        "python": "python3 ${workspaceFolder}/main.py",
+        "perl": "perl",
+        "perl6": "perl6",
+        "ruby": "ruby",
+        "go": "go run",
+        "lua": "lua",
+        "groovy": "groovy",
+        "powershell": "powershell -ExecutionPolicy ByPass -File",
+        "bat": "cmd /c",
+        "shellscript": "bash",
+        "fsharp": "fsi",
+        "csharp": "scriptcs",
+        "vbscript": "cscript //Nologo",
+        "typescript": "ts-node",
+        "coffeescript": "coffee",
+        "scala": "scala",
+        "swift": "swift",
+        "julia": "julia",
+        "crystal": "crystal",
+        "ocaml": "ocaml",
+        "r": "Rscript",
+        "applescript": "osascript",
+        "clojure": "lein exec",
+        "haxe": "haxe --cwd $dirWithoutTrailingSlash --run $fileNameWithoutExt",
+        "rust": "cd $dir && rustc $fileName && $dir$fileNameWithoutExt",
+        "racket": "racket",
+        "scheme": "csi -script",
+        "ahk": "autohotkey",
+        "autoit": "autoit3",
+        "dart": "dart",
+        "pascal": "cd $dir && fpc $fileName && $dir$fileNameWithoutExt",
+        "d": "cd $dir && dmd $fileName && $dir$fileNameWithoutExt",
+        "haskell": "runghc",
+        "nim": "nim compile --verbosity:0 --hints:off --run",
+        "lisp": "sbcl --script",
+        "kit": "kitc --run",
+        "v": "v run",
+        "sass": "sass --style expanded",
+        "scss": "scss --style expanded",
+        "less": "cd $dir && lessc $fileName $fileNameWithoutExt.css",
+        "FortranFreeForm": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "fortran-modern": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "fortran_fixed-form": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "fortran": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "sml": "cd $dir && sml $fileName",
+        "mojo": "mojo run",
+        "erlang": "escript",
+        "spwn": "spwn build",
+        "pkl": "cd $dir && pkl eval -f yaml $fileName -o $fileNameWithoutExt.yaml",
+        "gleam": "gleam run -m $fileNameWithoutExt"
+    },
+    "extensions.autoUpdate": "on",
+    "update.enableWindowsBackgroundUpdates": false,
+    "update.mode": "manual",
+    "chat.viewSessions.orientation": "stacked",
+    "python.defaultInterpreterPath": "/home/kyz/yt/bin/python"
+}
